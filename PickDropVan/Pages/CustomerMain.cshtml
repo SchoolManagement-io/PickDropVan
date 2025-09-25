@@ -1,0 +1,451 @@
+﻿@page
+@model PickDropVan.Pages.CustomerMainModel
+@{
+    ViewData["Title"] = "Customer Dashboard";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid customer-dashboard">
+    <!-- Navigation Bar (Top Section) -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="profile-container">
+                <div class="profile-image pulse">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h3 class="welcome-text">Welcome back!</h3>
+                <p class="user-email">@Model.CustomerEmail</p>
+            </div>
+        </div>
+        
+        <div class="sidebar-menu">
+            <a href="#" class="menu-item active">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="menu-item" id="myRequestsBtn">
+                <i class="fas fa-clipboard-list"></i>
+                <span>My Requests</span>
+            </a>
+            <a href="#" class="menu-item" id="profileBtn">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </div>
+        
+        <div class="sidebar-footer">
+            <button id="logoutButton" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <div class="top-bar">
+            <button id="sidebarToggle" class="sidebar-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="page-title">
+                <h1>Customer Dashboard</h1>
+            </div>
+            <div class="top-actions">
+                <div class="ai-scan-button" id="aiScanButton">
+                    <i class="fas fa-camera"></i>
+                    <span>AI Scan</span>
+                </div>
+                <div class="notification-bell" id="notificationBell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notificationCount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            <!-- Interactive Map (Center Section) -->
+            <div class="map-container fade-in">
+                <div id="serviceMap" class="service-map"></div>
+                <div class="map-legend">
+                    <div class="legend-item">
+                        <div class="legend-marker mechanic-marker"></div>
+                        <span>Mechanics</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-marker towing-marker"></div>
+                        <span>Towing</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-marker your-location-marker"></div>
+                        <span>Your Location</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Request Panel (Bottom Section) -->
+            <div class="service-request-panel slide-in">
+                <div class="panel-header">
+                    <h2><i class="fas fa-concierge-bell"></i> Request Services</h2>
+                </div>
+                <div class="panel-buttons">
+                    <button id="requestRepairBtn" class="service-btn repair-btn">
+                        <i class="fas fa-wrench"></i>
+                        <span>Request Repair</span>
+                    </button>
+                    <button id="emergencyTowingBtn" class="service-btn towing-btn">
+                        <i class="fas fa-truck-pickup"></i>
+                        <span>Emergency Towing</span>
+                    </button>
+                    <button id="serviceHistoryBtn" class="service-btn history-btn">
+                        <i class="fas fa-history"></i>
+                        <span>Service History</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Request Status (initially hidden) -->
+            <div class="active-request-status fade-in" id="activeRequestStatus" style="display: none;">
+                <div class="status-header">
+                    <h3><i class="fas fa-spinner fa-spin"></i> Active Request</h3>
+                    <div class="status-badge pending" id="requestStatusBadge">Pending</div>
+                </div>
+                <div class="status-details" id="requestDetails">
+                    <!-- Will be populated dynamically -->
+                </div>
+                <div class="eta-container" id="etaContainer" style="display: none;">
+                    <h4>Estimated Arrival Time</h4>
+                    <div class="eta-timer" id="etaTimer">--:--</div>
+                </div>
+                <button id="cancelRequestBtn" class="btn btn-danger">Cancel Request</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Request Repair Modal -->
+<div id="modal-background" class="modal-background"></div>
+<div id="requestRepairModal" class="modal scale-in">
+    <div class="modal-content glassmorphism">
+        <div class="modal-header">
+            <h3><i class="fas fa-wrench"></i> Request Repair Service</h3>
+            <button class="close-btn" data-close-modal="requestRepairModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <form id="repairRequestForm">
+                <div class="form-group">
+                    <label for="vehicleIssue">Vehicle Issue</label>
+                    <select id="vehicleIssue" name="vehicleIssue" required>
+                        <option value="">Select an issue...</option>
+                        <option value="engine">Engine Failure</option>
+                        <option value="tire">Flat Tire</option>
+                        <option value="battery">Battery Issue</option>
+                        <option value="brakes">Brake Problem</option>
+                        <option value="other">Other (Please Specify)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="issueDescription">Additional Description (Optional)</label>
+                    <textarea id="issueDescription" name="issueDescription" rows="4" placeholder="Describe your issue in detail..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="imageUpload">Upload Image (Optional)</label>
+                    <div class="file-upload-container">
+                        <input type="file" id="imageUpload" name="imageUpload" accept="image/*" class="file-upload-input" />
+                        <label for="imageUpload" class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i> Choose File
+                        </label>
+                        <span id="fileNameDisplay">No file chosen</span>
+                    </div>
+                </div>
+                <div class="ai-diagnostic-result" id="aiDiagnosticResult" style="display: none;">
+                    <h4><i class="fas fa-robot"></i> AI Diagnostic Results</h4>
+                    <div id="aiResults" class="ai-results"></div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" data-close-modal="requestRepairModal">Cancel</button>
+            <button id="submitRepairRequest" class="btn btn-primary">Submit Request</button>
+        </div>
+    </div>
+</div>
+
+<!-- Emergency Towing Modal -->
+<div id="emergencyTowingModal" class="modal scale-in">
+    <div class="modal-content emergency-modal">
+        <div class="modal-header">
+            <h3><i class="fas fa-truck-pickup"></i> Emergency Towing Service</h3>
+            <button class="close-btn" data-close-modal="emergencyTowingModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="emergency-message">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h4>Do you need an emergency tow?</h4>
+                <p>This will send a high priority alert to the nearest towing service.</p>
+            </div>
+            <div class="estimated-fare">
+                <h4>Estimated Fare</h4>
+                <p><span id="towingFare">$45.00</span> <small id="fareDescription">(distance-based)</small></p>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" data-close-modal="emergencyTowingModal">No, Cancel</button>
+            <button id="confirmEmergencyTowing" class="btn btn-danger pulse-animation">Yes, I Need Help</button>
+        </div>
+    </div>
+</div>
+
+<!-- Service History Modal -->
+<div id="serviceHistoryModal" class="modal scale-in">
+    <div class="modal-content wide-modal">
+        <div class="modal-header">
+            <h3><i class="fas fa-history"></i> Service History</h3>
+            <button class="close-btn" data-close-modal="serviceHistoryModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="service-history-list" id="serviceHistoryList">
+                <!-- Service history will be populated here -->
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" data-close-modal="serviceHistoryModal">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- My Requests Modal -->
+<div id="myRequestsModal" class="modal scale-in">
+    <div class="modal-content wide-modal">
+        <div class="modal-header">
+            <h3><i class="fas fa-clipboard-list"></i> My Requests</h3>
+            <button class="close-btn" data-close-modal="myRequestsModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="active">Active</button>
+                <button class="tab-btn" data-tab="pending">Pending</button>
+                <button class="tab-btn" data-tab="completed">Completed</button>
+            </div>
+            <div class="tab-content">
+                <div class="tab-pane active" id="activeTab">
+                    <!-- Active requests will be populated here -->
+                </div>
+                <div class="tab-pane" id="pendingTab">
+                    <!-- Pending requests will be populated here -->
+                </div>
+                <div class="tab-pane" id="completedTab">
+                    <!-- Completed requests will be populated here -->
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" data-close-modal="myRequestsModal">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Profile Modal -->
+<div id="profileModal" class="modal scale-in">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-user"></i> My Profile</h3>
+            <button class="close-btn" data-close-modal="profileModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="profile-edit-container">
+                <div class="profile-image-upload">
+                    <div class="profile-image-preview">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <label for="profileImageUpload" class="btn btn-outline btn-sm">
+                        <i class="fas fa-camera"></i> Change Photo
+                    </label>
+                    <input type="file" id="profileImageUpload" accept="image/*" style="display: none;">
+                </div>
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="profileName">Full Name</label>
+                        <input type="text" id="profileName" name="profileName" value="@Model.CustomerName">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileEmail">Email Address</label>
+                        <input type="email" id="profileEmail" name="profileEmail" value="@Model.CustomerEmail" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="profilePhone">Phone Number</label>
+                        <input type="tel" id="profilePhone" name="profilePhone" value="@Model.CustomerPhone">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileAddress">Address</label>
+                        <textarea id="profileAddress" name="profileAddress" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" data-close-modal="profileModal">Cancel</button>
+            <button id="saveProfile" class="btn btn-primary">Save Changes</button>
+        </div>
+    </div>
+</div>
+
+<!-- AI Scan Modal -->
+<div id="aiScanModal" class="modal scale-in">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-camera"></i> AI Scanner</h3>
+            <button class="close-btn" data-close-modal="aiScanModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="scan-options">
+                <div class="scan-option" id="vehicleScanOption">
+                    <i class="fas fa-car"></i>
+                    <span>Vehicle Scan</span>
+                    <p>Scan your vehicle to detect issues</p>
+                </div>
+                <div class="scan-option" id="faceScanOption">
+                    <i class="fas fa-user"></i>
+                    <span>Face Recognition</span>
+                    <p>Use face recognition for secure access</p>
+                </div>
+            </div>
+            <div class="camera-view" id="cameraView" style="display: none;">
+                <video id="scannerVideo" autoplay playsinline style="display: none;"></video>
+                <canvas id="scannerCanvas"></canvas>
+                <div class="scanner-overlay" id="scannerOverlay">
+                    <div class="scanner-frame"></div>
+                    <div class="scanning-text">Scanning...</div>
+                </div>
+                <div class="scan-controls">
+                    <button id="captureScan" class="btn btn-primary">
+                        <i class="fas fa-camera"></i> Capture
+                    </button>
+                    <button id="cancelScan" class="btn btn-outline">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+            <div class="scan-results" id="scanResults" style="display: none;">
+                <h4>Scan Results</h4>
+                <div id="scanResultsContent"></div>
+                <button id="useScanResults" class="btn btn-primary">Use Results</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Review Service Modal -->
+<div id="reviewServiceModal" class="modal scale-in">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-star"></i> Review Service</h3>
+            <button class="close-btn" data-close-modal="reviewServiceModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="service-info" id="reviewServiceInfo">
+                <!-- Service info will be populated here -->
+            </div>
+            <div class="rating-container">
+                <p>How would you rate this service?</p>
+                <div class="star-rating">
+                    <i class="far fa-star" data-rating="1"></i>
+                    <i class="far fa-star" data-rating="2"></i>
+                    <i class="far fa-star" data-rating="3"></i>
+                    <i class="far fa-star" data-rating="4"></i>
+                    <i class="far fa-star" data-rating="5"></i>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="reviewComment">Additional Comments</label>
+                <textarea id="reviewComment" rows="4" placeholder="Share your experience..."></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" data-close-modal="reviewServiceModal">Cancel</button>
+            <button id="submitReview" class="btn btn-primary">Submit Review</button>
+        </div>
+    </div>
+</div>
+
+<!-- Cancel Request Confirmation Modal -->
+<div id="cancelRequestConfirmModal" class="modal scale-in">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-exclamation-circle"></i> Cancel Request</h3>
+            <button class="close-btn" data-close-modal="cancelRequestConfirmModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <p>Are you sure you want to cancel your current service request?</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" data-close-modal="cancelRequestConfirmModal">No, Keep Request</button>
+            <button id="confirmCancelRequest" class="btn btn-danger">Yes, Cancel Request</button>
+        </div>
+    </div>
+</div>
+
+<!-- Mechanic Info Modal -->
+<div id="mechanicInfoModal" class="modal scale-in">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="mechanicName"><i class="fas fa-user-check"></i> Service Provider Details</h3>
+            <button class="close-btn" data-close-modal="mechanicInfoModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="mechanic-profile" id="mechanicProfile">
+                <!-- Will be populated dynamically -->
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" data-close-modal="mechanicInfoModal">Close</button>
+            <button id="contactMechanic" class="btn btn-primary">Contact</button>
+        </div>
+    </div>
+</div>
+
+<!-- Logout Confirmation Modal -->
+<div id="logoutModal" class="modal scale-in">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fas fa-sign-out-alt"></i> Confirm Logout</h3>
+            <button class="close-btn" data-close-modal="logoutModal"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <p>Are you sure you want to log out from your account?</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" data-close-modal="logoutModal">Cancel</button>
+            <button id="confirmLogout" class="btn btn-danger">Yes, Logout</button>
+        </div>
+    </div>
+</div>
+
+<!-- Anti-CSRF Token -->
+@Html.AntiForgeryToken()
+
+@section Scripts {
+    <!-- Core libraries -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Application specific scripts -->
+    <script src="~/js/imageprocessor-sim.js"></script>
+    <script src="~/js/customer-main.js"></script>
+    
+    <!-- Initialize application in simulation mode -->
+    <script>
+        window.addEventListener('DOMContentLoaded', function() {
+            // Initialize simulation environment
+            window.simulationMode = true;
+            
+            // Dispatch simulation ready event
+            document.dispatchEvent(new CustomEvent('simulationReady', {
+                detail: { 
+                    mode: 'simulation',
+                    features: ['vehicleScan', 'faceDetection', 'damageAssessment']
+                }
+            }));
+        });
+    </script>
+}

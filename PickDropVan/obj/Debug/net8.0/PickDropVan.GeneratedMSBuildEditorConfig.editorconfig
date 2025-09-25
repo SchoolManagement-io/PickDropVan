@@ -1,0 +1,103 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = PickDropVan
+build_property.RootNamespace = PickDropVan
+build_property.ProjectDir = C:\Users\shukl\OneDrive\Desktop\C# Project\PickDropVan\PickDropVan\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\shukl\OneDrive\Desktop\C# Project\PickDropVan\PickDropVan
+build_property._RazorSourceGeneratorDebug = 
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/CustomerMain.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Q3VzdG9tZXJNYWluLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/AdminLogin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5Mb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/AdminPanel.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQWRtaW5QYW5lbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/CustomerLogin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ3VzdG9tZXJMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/CustomerMain.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ3VzdG9tZXJNYWluLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/CustomerSignUp.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ3VzdG9tZXJTaWduVXAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRXJyb3IuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/GarageLogin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcR2FyYWdlTG9naW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/GarageSignUp.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcR2FyYWdlU2lnblVwLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/MechanicLogin.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTWVjaGFuaWNMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/MechanicSignUp.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTWVjaGFuaWNTaWduVXAuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJpdmFjeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/Shared/_Notifications.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9Ob3RpZmljYXRpb25zLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Views/Customer/CustomerMain.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ3VzdG9tZXJcQ3VzdG9tZXJNYWluLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/GarageMain.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcR2FyYWdlTWFpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = b-8l4hsfsju6
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-ahmb4inbp7
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/MechanicMain.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTWVjaGFuaWNNYWluLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = b-j48z9xa3o3
+
+[C:/Users/shukl/OneDrive/Desktop/C\# Project/PickDropVan/PickDropVan/Pages/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-7wmv2ghjgr

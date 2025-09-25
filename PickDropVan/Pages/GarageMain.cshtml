@@ -1,0 +1,730 @@
+@page
+@model PickDropVan.Pages.GarageMainModel
+@{
+    ViewData["Title"] = "Garage Dashboard";
+}
+
+<head>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="~/lib/microsoft/signalr/dist/browser/signalr.min.js"></script>
+    <script src="~/js/garageSignalR.js"></script>
+</head>
+
+<body class="dashboard-body">
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="profile-container">
+                    <div class="profile-image pulse">
+                        <i class="fas fa-warehouse logo-icon"></i>
+                    </div>
+                    <h3 class="welcome-text">Welcome back!</h3>
+                    <p class="user-email">@Model.GarageEmail</p>
+                    <p class="garage-profile">@Model.Profile</p>
+                </div>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="#" class="menu-item active" data-target="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="menu-item" data-target="serviceRequests">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Service Requests</span>
+                </a>
+                <a href="#" class="menu-item" data-target="activeServices">
+                    <i class="fas fa-tools"></i>
+                    <span>Active Services</span>
+                </a>
+                <a href="#" class="menu-item" data-target="serviceHistory">
+                    <i class="fas fa-history"></i>
+                    <span>Service History</span>
+                </a>
+                <a href="#" class="menu-item" data-target="towRequests" id="towRequestsMenu">
+                    <i class="fas fa-truck-pickup"></i>
+                    <span>Towing Requests</span>
+                    <span class="badge" id="towRequestsBadge">0</span>
+                </a>
+                <a href="#" class="menu-item" data-target="mechanicsManagement">
+                    <i class="fas fa-users-cog"></i>
+                    <span>Mechanics</span>
+                </a>
+                <a href="#" class="menu-item" data-target="analytics">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="menu-item" data-target="garageSettings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-footer">
+                <button id="logoutButton" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content" id="mainContent">
+            <div class="top-bar">
+                <button id="sidebarToggle" class="sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="page-title">
+                    <h1>Garage Dashboard</h1>
+                </div>
+                <div class="top-actions">
+                    <div class="notification-bell" id="notificationBell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationCount">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <!-- Info Cards -->
+                <div class="info-cards">
+                    <div class="card fade-in">
+                        <div class="card-icon bg-primary">
+                            <i class="fas fa-car-mechanic"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Active Repairs</h3>
+                            <p class="card-value" id="activeRepairsCount">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card fade-in" style="animation-delay: 0.1s;">
+                        <div class="card-icon bg-warning">
+                            <i class="fas fa-truck-pickup"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Towing Requests</h3>
+                            <p class="card-value" id="towingRequestsCount">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card fade-in" style="animation-delay: 0.2s;">
+                        <div class="card-icon bg-success">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Completed Services</h3>
+                            <p class="card-value" id="completedServicesCount">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card fade-in" style="animation-delay: 0.3s;">
+                        <div class="card-icon bg-info">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>Rating</h3>
+                            <p class="card-value" id="garageRating">0.0/5</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Requests Section -->
+                <div class="content-section slide-in" id="serviceRequests">
+                    <div class="section-header">
+                        <h2><i class="fas fa-clipboard-list"></i> Service Requests</h2>
+                        <div class="section-actions">
+                            <button class="btn btn-outline-primary btn-sm refresh-btn" id="refreshServiceRequests">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="section-body">
+                        <div class="service-requests-list" id="serviceRequestsList">
+                            <!-- Service requests will be listed here -->
+                            <div class="no-data-message" id="noServiceRequestsMessage">No new service requests at the moment.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Towing Requests Section -->
+                <div class="content-section slide-in" id="towRequests" style="display: none;">
+                    <div class="section-header">
+                        <h2><i class="fas fa-truck-pickup"></i> Towing Requests</h2>
+                        <div class="section-actions">
+                            <button class="btn btn-outline-primary btn-sm refresh-btn" id="refreshTowingRequests">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="section-body">
+                        <div id="towRequestsMap" class="map-container"></div>
+                        <div class="towing-requests-list" id="towingRequestsList">
+                            <!-- Towing requests will be listed here -->
+                            <div class="no-data-message" id="noTowingRequestsMessage">No towing requests at the moment.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Active Services Section -->
+                <div class="content-section slide-in" id="activeServices" style="display: none;">
+                    <div class="section-header">
+                        <h2><i class="fas fa-tools"></i> Active Services</h2>
+                    </div>
+                    
+                    <div class="section-body">
+                        <div class="active-services-list" id="activeServicesList">
+                            <!-- Active services will be listed here -->
+                            <div class="no-data-message" id="noActiveServicesMessage">No active services at the moment.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mechanics Management Section -->
+                <div class="content-section slide-in" id="mechanicsManagement" style="display: none;">
+                    <div class="section-header">
+                        <h2><i class="fas fa-users-cog"></i> Mechanics Management</h2>
+                        <div class="section-actions">
+                            <button class="btn btn-primary btn-sm" id="addMechanicBtn">
+                                <i class="fas fa-plus"></i> Add Mechanic
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="section-body">
+                        <div class="mechanics-list" id="mechanicsList">
+                            <!-- Mechanics will be listed here -->
+                            <div class="no-data-message" id="noMechanicsMessage">No mechanics registered with this garage.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Details Modal -->
+    <div id="modal-background" class="modal-background"></div>
+    <div id="serviceDetailsModal" class="modal scale-in">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-clipboard-check"></i> Service Request Details</h3>
+                <button class="close-btn" data-dismiss="modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="serviceDetailsBody">
+                <!-- Service details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-dismiss="modal">Close</button>
+                <button class="btn btn-success" id="acceptServiceBtn">Accept Request</button>
+                <button class="btn btn-danger" id="declineServiceBtn">Decline</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Mechanic Modal -->
+    <div id="addMechanicModal" class="modal scale-in">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Add New Mechanic</h3>
+                <button class="close-btn" data-dismiss="modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="addMechanicForm">
+                    <div class="form-group">
+                        <label for="mechanicName">Full Name</label>
+                        <input type="text" id="mechanicName" name="mechanicName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mechanicEmail">Email Address</label>
+                        <input type="email" id="mechanicEmail" name="mechanicEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mechanicSpecialization">Specialization</label>
+                        <select id="mechanicSpecialization" name="mechanicSpecialization" class="form-control" required>
+                            <option value="">Select Specialization</option>
+                            <option value="General Repair">General Repair</option>
+                            <option value="Engine Specialist">Engine Specialist</option>
+                            <option value="Electrical Systems">Electrical Systems</option>
+                            <option value="Transmission">Transmission</option>
+                            <option value="Brake Systems">Brake Systems</option>
+                            <option value="Towing">Towing</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mechanicExperience">Years of Experience</label>
+                        <input type="number" id="mechanicExperience" name="mechanicExperience" class="form-control" min="0" max="50" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" data-dismiss="modal">Cancel</button>
+                <button class="btn btn-primary" id="saveMechanicBtn">Add Mechanic</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Confirmation Modal -->
+    <div id="logoutModal" class="modal scale-in">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-sign-out-alt"></i> Confirm Logout</h3>
+                <button id="closeModal" class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to log out from your garage account?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelLogout" class="btn btn-outline">Cancel</button>
+                <button id="confirmLogout" class="btn btn-danger">Yes, Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include the notification partial -->
+    <partial name="_Notifications" />
+</body>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Initialize sidebar toggle
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+        
+        sidebarToggle.addEventListener('click', function() {
+            sidebar.classList.toggle('active');
+            mainContent.classList.toggle('sidebar-active');
+        });
+        
+        // Initialize towing requests map
+        let towRequestsMap;
+        
+        function initTowRequestsMap() {
+            if (towRequestsMap) return; // Map already initialized
+            
+            towRequestsMap = L.map('towRequestsMap').setView([51.505, -0.09], 13);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© PickDropVan'
+            }).addTo(towRequestsMap);
+            
+            // Mock data - would be replaced with real API data
+            const mockTowingRequests = [
+                { id: 1, lat: 51.505, lng: -0.09, customer: "John Doe", vehicle: "Toyota Corolla", issue: "Flat tire" },
+                { id: 2, lat: 51.51, lng: -0.1, customer: "Jane Smith", vehicle: "Honda Civic", issue: "Dead battery" }
+            ];
+            
+            // Add markers for each towing request
+            mockTowingRequests.forEach(request => {
+                const marker = L.marker([request.lat, request.lng]).addTo(towRequestsMap);
+                marker.bindPopup(`<b>${request.customer}</b><br>${request.vehicle}<br>${request.issue}`);
+            });
+            
+            // Adjust map view to fit all markers
+            setTimeout(() => {
+                towRequestsMap.invalidateSize();
+            }, 100);
+        }
+        
+        // Menu navigation
+        const menuItems = document.querySelectorAll('.menu-item');
+        menuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // Update active menu item
+                menuItems.forEach(mi => mi.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Get target content section
+                const targetId = this.getAttribute('data-target');
+                
+                // Hide all content sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Show target content section
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.style.display = 'block';
+                    
+                    // Initialize map if it's the towing requests section
+                    if (targetId === 'towRequests') {
+                        initTowRequestsMap();
+                    }
+                }
+            });
+        });
+        
+        // Logout modal functionality
+        const logoutButton = document.getElementById('logoutButton');
+        const logoutModal = document.getElementById('logoutModal');
+        const closeModal = document.getElementById('closeModal');
+        const confirmLogout = document.getElementById('confirmLogout');
+        const cancelLogout = document.getElementById('cancelLogout');
+        const modalBackground = document.getElementById('modal-background');
+
+        logoutButton.addEventListener('click', () => {
+            logoutModal.style.display = "block";
+            modalBackground.style.display = "block";
+            document.body.style.overflow = "hidden";
+        });
+
+        function closeLogoutModal() {
+            logoutModal.style.display = "none";
+            modalBackground.style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        closeModal.addEventListener('click', closeLogoutModal);
+        cancelLogout.addEventListener('click', closeLogoutModal);
+        modalBackground.addEventListener('click', closeLogoutModal);
+
+        confirmLogout.addEventListener('click', () => {
+            showNotification("Logging out...", "info");
+            setTimeout(() => {
+                window.location.href = '/GarageLogin';
+            }, 1000);
+        });
+        
+        // Mock data for demonstration - would be replaced with real API calls
+        document.getElementById('activeRepairsCount').textContent = "5";
+        document.getElementById('towingRequestsCount').textContent = "2";
+        document.getElementById('completedServicesCount').textContent = "43";
+        document.getElementById('garageRating').textContent = "4.7/5";
+        document.getElementById('towRequestsBadge').textContent = "2";
+        
+        // Add mechanic button
+        document.getElementById('addMechanicBtn').addEventListener('click', function() {
+            document.getElementById('addMechanicModal').style.display = "block";
+            modalBackground.style.display = "block";
+            document.body.style.overflow = "hidden";
+        });
+        
+        // Close modal buttons
+        document.querySelectorAll('[data-dismiss="modal"]').forEach(button => {
+            button.addEventListener('click', function() {
+                const modal = this.closest('.modal');
+                modal.style.display = "none";
+                modalBackground.style.display = "none";
+                document.body.style.overflow = "auto";
+            });
+        });
+        
+        // Save mechanic button
+        document.getElementById('saveMechanicBtn').addEventListener('click', function() {
+            const form = document.getElementById('addMechanicForm');
+            if (form.checkValidity()) {
+                // Add loading state
+                this.disabled = true;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Adding...';
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Reset form and close modal
+                    form.reset();
+                    document.getElementById('addMechanicModal').style.display = "none";
+                    modalBackground.style.display = "none";
+                    document.body.style.overflow = "auto";
+                    
+                    // Show success notification
+                    showNotification("Mechanic added successfully", "success");
+                    
+                    // Reset button state
+                    this.disabled = false;
+                    this.innerHTML = 'Add Mechanic';
+                }, 1500);
+            } else {
+                form.reportValidity();
+            }
+        });
+        
+        // Initialize animation observers
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.fade-in, .slide-in').forEach(element => {
+            observer.observe(element);
+        });
+        
+        // Function to show notifications
+        function showNotification(message, type = 'info') {
+            // Implementation details in _Notifications.cshtml partial
+            if (typeof createNotification === 'function') {
+                createNotification(message, type);
+            } else {
+                alert(message);
+            }
+        }
+        
+        // Initialize SignalR connection for real-time updates
+        let garageSignalR;
+        
+        function initializeSignalRConnection() {
+            const garageId = '@Model.GarageId'; // Get garage ID from razor model
+            
+            garageSignalR = new GarageSignalR({
+                garageId: garageId,
+                onConnected: function() {
+                    console.log('SignalR connected for garage dashboard');
+                    showNotification('Connected to real-time service updates', 'success');
+                },
+                onConnectionError: function(error) {
+                    console.error('SignalR connection error:', error);
+                    showNotification('Could not connect to real-time updates. Please refresh the page.', 'error');
+                },
+                onServiceRequest: function(requestId, customerId, latitude, longitude, serviceType, isEmergency) {
+                    console.log('Service request received:', requestId);
+                    
+                    // Update count in the UI
+                    const count = parseInt(document.getElementById('serviceRequestsBadge').textContent || '0') + 1;
+                    document.getElementById('serviceRequestsBadge').textContent = count;
+                    
+                    // Show notification
+                    showNotification('New service request received!', 'info');
+                    
+                    // Fetch service request details and add to list
+                    fetchServiceRequestDetails(requestId);
+                },
+                onTowingRequest: function(requestId, customerId, latitude, longitude, isEmergency) {
+                    console.log('Towing request received:', requestId);
+                    
+                    // Update count in the UI
+                    const count = parseInt(document.getElementById('towRequestsBadge').textContent || '0') + 1;
+                    document.getElementById('towRequestsBadge').textContent = count;
+                    
+                    // Show notification
+                    if (isEmergency) {
+                        showNotification('EMERGENCY towing request received!', 'error');
+                    } else {
+                        showNotification('New towing request received!', 'warning');
+                    }
+                    
+                    // Fetch towing request details and add to list
+                    fetchTowingRequestDetails(requestId);
+                },
+                onEmergencyTowingRequest: function(requestId, customerId, latitude, longitude) {
+                    console.log('Emergency towing request received:', requestId);
+                    
+                    // Update count in the UI
+                    const count = parseInt(document.getElementById('towRequestsBadge').textContent || '0') + 1;
+                    document.getElementById('towRequestsBadge').textContent = count;
+                    
+                    // Show notification
+                    showNotification('EMERGENCY towing request received!', 'error');
+                    
+                    // Fetch towing request details and add to list
+                    fetchTowingRequestDetails(requestId);
+                },
+                onMechanicLocationUpdate: function(mechanicId, latitude, longitude) {
+                    // Update mechanic location on map if shown
+                    updateMechanicLocationOnMap(mechanicId, latitude, longitude);
+                },
+                onMechanicStatusChange: function(mechanicId, status) {
+                    // Update mechanic status in the UI
+                    updateMechanicStatus(mechanicId, status);
+                }
+            });
+            
+            // Initialize the connection
+            garageSignalR.initialize();
+        }
+        
+        // Mock function to fetch service request details - would be replaced with real API call
+        function fetchServiceRequestDetails(requestId) {
+            // Mock data - would be replaced with API call
+            const mockRequest = {
+                id: requestId,
+                customer: {
+                    name: 'John Doe',
+                    phone: '555-123-4567'
+                },
+                vehicle: {
+                    make: 'Toyota',
+                    model: 'Corolla',
+                    year: '2018',
+                    plateNumber: 'ABC123'
+                },
+                problem: 'Engine won\'t start',
+                latitude: 51.505,
+                longitude: -0.09,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Add to service requests list
+            addServiceRequestToList(mockRequest);
+        }
+        
+        // Mock function to fetch towing request details - would be replaced with real API call
+        function fetchTowingRequestDetails(requestId) {
+            // Mock data - would be replaced with API call
+            const mockRequest = {
+                id: requestId,
+                customer: {
+                    name: 'Jane Smith',
+                    phone: '555-987-6543'
+                },
+                vehicle: {
+                    make: 'Honda',
+                    model: 'Civic',
+                    year: '2020',
+                    plateNumber: 'XYZ789'
+                },
+                problem: 'Flat tire',
+                latitude: 51.51,
+                longitude: -0.1,
+                timestamp: new Date().toISOString()
+            };
+            
+            // Add to towing requests list
+            addTowingRequestToList(mockRequest);
+        }
+        
+        // Function to add service request to the list
+        function addServiceRequestToList(request) {
+            const listElement = document.getElementById('serviceRequestsList');
+            const noDataMessage = document.getElementById('noServiceRequestsMessage');
+            
+            // Hide no data message if visible
+            if (noDataMessage) {
+                noDataMessage.style.display = 'none';
+            }
+            
+            // Create request card
+            const requestCard = document.createElement('div');
+            requestCard.className = 'service-request-card';
+            requestCard.innerHTML = `
+                <div class="request-header">
+                    <h4>Request #${request.id}</h4>
+                    <span class="request-time">${new Date(request.timestamp).toLocaleTimeString()}</span>
+                </div>
+                <div class="request-body">
+                    <p><strong>Customer:</strong> ${request.customer.name} (${request.customer.phone})</p>
+                    <p><strong>Vehicle:</strong> ${request.vehicle.year} ${request.vehicle.make} ${request.vehicle.model}</p>
+                    <p><strong>Problem:</strong> ${request.problem}</p>
+                </div>
+                <div class="request-actions">
+                    <button class="btn btn-sm btn-primary view-details-btn" data-request-id="${request.id}">View Details</button>
+                </div>
+            `;
+            
+            // Add to list
+            listElement.insertBefore(requestCard, listElement.firstChild);
+            
+            // Add event listener to view details button
+            requestCard.querySelector('.view-details-btn').addEventListener('click', function() {
+                const requestId = this.getAttribute('data-request-id');
+                showRequestDetails(requestId);
+            });
+        }
+        
+        // Function to add towing request to the list
+        function addTowingRequestToList(request) {
+            const listElement = document.getElementById('towingRequestsList');
+            const noDataMessage = document.getElementById('noTowingRequestsMessage');
+            
+            // Hide no data message if visible
+            if (noDataMessage) {
+                noDataMessage.style.display = 'none';
+            }
+            
+            // Create request card
+            const requestCard = document.createElement('div');
+            requestCard.className = 'towing-request-card';
+            requestCard.innerHTML = `
+                <div class="request-header">
+                    <h4>Towing #${request.id}</h4>
+                    <span class="request-time">${new Date(request.timestamp).toLocaleTimeString()}</span>
+                </div>
+                <div class="request-body">
+                    <p><strong>Customer:</strong> ${request.customer.name} (${request.customer.phone})</p>
+                    <p><strong>Vehicle:</strong> ${request.vehicle.year} ${request.vehicle.make} ${request.vehicle.model}</p>
+                    <p><strong>Problem:</strong> ${request.problem}</p>
+                </div>
+                <div class="request-actions">
+                    <button class="btn btn-sm btn-warning view-on-map-btn" data-request-id="${request.id}" 
+                            data-lat="${request.latitude}" data-lng="${request.longitude}">View on Map</button>
+                    <button class="btn btn-sm btn-primary accept-tow-btn" data-request-id="${request.id}">Accept</button>
+                </div>
+            `;
+            
+            // Add to list
+            listElement.insertBefore(requestCard, listElement.firstChild);
+            
+            // Add event listener to view on map button
+            requestCard.querySelector('.view-on-map-btn').addEventListener('click', function() {
+                const lat = parseFloat(this.getAttribute('data-lat'));
+                const lng = parseFloat(this.getAttribute('data-lng'));
+                
+                // Center map on location
+                if (towRequestsMap) {
+                    towRequestsMap.setView([lat, lng], 15);
+                }
+            });
+            
+            // Add event listener to accept button
+            requestCard.querySelector('.accept-tow-btn').addEventListener('click', function() {
+                const requestId = this.getAttribute('data-request-id');
+                acceptTowingRequest(requestId);
+            });
+        }
+        
+        // Mock function to show request details - would be replaced with real API call
+        function showRequestDetails(requestId) {
+            console.log('Showing details for request:', requestId);
+            
+            // Show modal
+            const modal = document.getElementById('serviceDetailsModal');
+            const modalBackground = document.getElementById('modal-background');
+            
+            modal.style.display = "block";
+            modalBackground.style.display = "block";
+            document.body.style.overflow = "hidden";
+        }
+        
+        // Mock function to accept towing request - would be replaced with real API call
+        function acceptTowingRequest(requestId) {
+            console.log('Accepting towing request:', requestId);
+            
+            // Use SignalR to accept request
+            if (garageSignalR && garageSignalR.isConnected) {
+                garageSignalR.acceptServiceRequest(requestId, null, 20)
+                    .then(() => {
+                        showNotification('Towing request accepted successfully!', 'success');
+                    })
+                    .catch(error => {
+                        console.error('Error accepting towing request:', error);
+                        showNotification('Error accepting towing request', 'error');
+                    });
+            } else {
+                // Fallback if SignalR not connected
+                showNotification('Towing request accepted successfully!', 'success');
+            }
+        }
+        
+        // Mock function to update mechanic location on map
+        function updateMechanicLocationOnMap(mechanicId, latitude, longitude) {
+            console.log(`Updating mechanic ${mechanicId} location: ${latitude}, ${longitude}`);
+            // Implementation would depend on map setup
+        }
+        
+        // Mock function to update mechanic status in UI
+        function updateMechanicStatus(mechanicId, status) {
+            console.log(`Updating mechanic ${mechanicId} status: ${status}`);
+            // Implementation would depend on UI setup
+        }
+        
+        // Initialize SignalR connection
+        initializeSignalRConnection();
+    });
+</script> 

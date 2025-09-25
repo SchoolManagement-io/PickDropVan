@@ -1,0 +1,60 @@
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4361EE"/>
+      <stop offset="100%" stop-color="#3A0CA3"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="2" dy="2" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.5"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background Circle -->
+  <circle cx="150" cy="150" r="140" fill="url(#bgGradient)"/>
+  
+  <!-- Van Silhouette -->
+  <g transform="translate(75, 90)" fill="white" filter="url(#shadow)">
+    <!-- Van Body -->
+    <path d="M150 85 H30 V30 H110 L150 65 V85 Z" fill="white"/>
+    <!-- Van Front -->
+    <path d="M30 85 H0 V50 H30 V85 Z" fill="white"/>
+    <!-- Wheels -->
+    <circle cx="30" cy="100" r="15" fill="#333"/>
+    <circle cx="30" cy="100" r="8" fill="#666"/>
+    <circle cx="120" cy="100" r="15" fill="#333"/>
+    <circle cx="120" cy="100" r="8" fill="#666"/>
+    <!-- Windows -->
+    <path d="M110 40 V65 H135 L110 40 Z" fill="#4361EE" opacity="0.7"/>
+    <rect x="70" y="40" width="30" height="25" fill="#4361EE" opacity="0.7"/>
+    <!-- Front Light -->
+    <circle cx="10" cy="60" r="6" fill="#FFDD00"/>
+  </g>
+  
+  <!-- Pickup/Drop Icons -->
+  <g transform="translate(100, 170)" fill="white">
+    <circle cx="0" cy="0" r="25" fill="#4CC9F0"/>
+    <path d="M-10 5 L0 -10 L10 5 Z" fill="white"/>
+    <rect x="-10" y="5" width="20" height="5" fill="white"/>
+  </g>
+  <g transform="translate(200, 170)" fill="white">
+    <circle cx="0" cy="0" r="25" fill="#F72585"/>
+    <path d="M-10 -5 L0 10 L10 -5 Z" fill="white"/>
+    <rect x="-10" y="-10" width="20" height="5" fill="white"/>
+  </g>
+  
+  <!-- Text Banner at Bottom -->
+  <g transform="translate(150, 240)">
+    <rect x="-120" y="-15" width="240" height="30" rx="15" fill="white"/>
+    <text x="0" y="7" font-family="Arial, sans-serif" font-weight="700" font-size="20" text-anchor="middle" fill="#3A0CA3">
+      PICKDROPVAN
+    </text>
+  </g>
+</svg> 

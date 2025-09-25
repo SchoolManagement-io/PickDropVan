@@ -1,0 +1,297 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|c:\\users\\shukl\\onedrive\\desktop\\c# project\\pickdropvan\\pickdropvan\\pages\\customerlogin.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|solutionrelative:pickdropvan\\pages\\customerlogin.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|c:\\users\\shukl\\onedrive\\desktop\\c# project\\pickdropvan\\pickdropvan\\pages\\adminlogin.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|solutionrelative:pickdropvan\\pages\\adminlogin.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|c:\\users\\shukl\\onedrive\\desktop\\c# project\\pickdropvan\\pickdropvan\\pages\\adminpanel.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|solutionrelative:pickdropvan\\pages\\adminpanel.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|c:\\users\\shukl\\onedrive\\desktop\\c# project\\pickdropvan\\pickdropvan\\pages\\customermain.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|solutionrelative:pickdropvan\\pages\\customermain.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|c:\\users\\shukl\\onedrive\\desktop\\c# project\\pickdropvan\\pickdropvan\\pages\\customerlogin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|solutionrelative:pickdropvan\\pages\\customerlogin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|c:\\users\\shukl\\onedrive\\desktop\\c# project\\pickdropvan\\pickdropvan\\pages\\customermain.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|solutionrelative:pickdropvan\\pages\\customermain.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|c:\\users\\shukl\\onedrive\\desktop\\c# project\\pickdropvan\\pickdropvan\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|solutionrelative:pickdropvan\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|c:\\users\\shukl\\onedrive\\desktop\\c# project\\pickdropvan\\pickdropvan\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|solutionrelative:pickdropvan\\pages\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|c:\\users\\shukl\\onedrive\\desktop\\c# project\\pickdropvan\\pickdropvan\\pages\\customersignup.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|solutionrelative:pickdropvan\\pages\\customersignup.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|c:\\users\\shukl\\onedrive\\desktop\\c# project\\pickdropvan\\pickdropvan\\pages\\customersignup.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|solutionrelative:pickdropvan\\pages\\customersignup.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|c:\\users\\shukl\\onedrive\\desktop\\c# project\\pickdropvan\\pickdropvan\\models\\mechanic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|solutionrelative:pickdropvan\\models\\mechanic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|c:\\users\\shukl\\onedrive\\desktop\\c# project\\pickdropvan\\pickdropvan\\pages\\garagemain.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|solutionrelative:pickdropvan\\pages\\garagemain.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|c:\\users\\shukl\\onedrive\\desktop\\c# project\\pickdropvan\\pickdropvan\\pickdropvan.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|solutionrelative:pickdropvan\\pickdropvan.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|c:\\users\\shukl\\onedrive\\desktop\\c# project\\pickdropvan\\pickdropvan\\pages\\mechanicmain.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|solutionrelative:pickdropvan\\pages\\mechanicmain.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|c:\\users\\shukl\\onedrive\\desktop\\c# project\\pickdropvan\\pickdropvan\\pages\\index.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|solutionrelative:pickdropvan\\pages\\index.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|c:\\users\\shukl\\onedrive\\desktop\\c# project\\pickdropvan\\pickdropvan\\pages\\mechanicmain.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{F06783E7-E683-472A-9FCE-27F08E87E7D0}|PickDropVan\\PickDropVan.csproj|solutionrelative:pickdropvan\\pages\\mechanicmain.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\CustomerSignup.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:PickDropVan\\Pages\\CustomerSignup.cshtml.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CustomerMain.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\CustomerMain.cshtml.cs",
+              "RelativeDocumentMoniker": "PickDropVan\\Pages\\CustomerMain.cshtml.cs",
+              "ToolTip": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\CustomerMain.cshtml.cs",
+              "RelativeToolTip": "PickDropVan\\Pages\\CustomerMain.cshtml.cs",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAcwNsAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-06T14:55:29.02Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CustomerLogin.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\CustomerLogin.cshtml.cs",
+              "RelativeDocumentMoniker": "PickDropVan\\Pages\\CustomerLogin.cshtml.cs",
+              "ToolTip": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\CustomerLogin.cshtml.cs*",
+              "RelativeToolTip": "PickDropVan\\Pages\\CustomerLogin.cshtml.cs*",
+              "ViewState": "AgIAABgAAAAAAAAAAAAowB4AAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-21T09:56:31.763Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AdminLogin.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\AdminLogin.cshtml.cs",
+              "RelativeDocumentMoniker": "PickDropVan\\Pages\\AdminLogin.cshtml.cs",
+              "ToolTip": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\AdminLogin.cshtml.cs",
+              "RelativeToolTip": "PickDropVan\\Pages\\AdminLogin.cshtml.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAA1wCoAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-21T10:16:08.901Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\Index.cshtml",
+              "RelativeDocumentMoniker": "PickDropVan\\Pages\\Index.cshtml",
+              "ToolTip": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\Index.cshtml",
+              "RelativeToolTip": "PickDropVan\\Pages\\Index.cshtml",
+              "ViewState": "AgIAACwAAAAAAAAAAIBJwB0AAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-02T15:30:23.356Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AdminPanel.cshtml",
+              "DocumentMoniker": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\AdminPanel.cshtml",
+              "RelativeDocumentMoniker": "PickDropVan\\Pages\\AdminPanel.cshtml",
+              "ToolTip": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\AdminPanel.cshtml",
+              "RelativeToolTip": "PickDropVan\\Pages\\AdminPanel.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-03-21T10:33:45.542Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CustomerLogin.cshtml",
+              "DocumentMoniker": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\CustomerLogin.cshtml",
+              "RelativeDocumentMoniker": "PickDropVan\\Pages\\CustomerLogin.cshtml",
+              "ToolTip": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\CustomerLogin.cshtml",
+              "RelativeToolTip": "PickDropVan\\Pages\\CustomerLogin.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEIAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-03-21T08:35:48.573Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CustomerMain.cshtml",
+              "DocumentMoniker": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\CustomerMain.cshtml",
+              "RelativeDocumentMoniker": "PickDropVan\\Pages\\CustomerMain.cshtml",
+              "ToolTip": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\CustomerMain.cshtml",
+              "RelativeToolTip": "PickDropVan\\Pages\\CustomerMain.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-03-26T10:14:50.849Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Mechanic.cs",
+              "DocumentMoniker": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Models\\Mechanic.cs",
+              "RelativeDocumentMoniker": "PickDropVan\\Models\\Mechanic.cs",
+              "ToolTip": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Models\\Mechanic.cs",
+              "RelativeToolTip": "PickDropVan\\Models\\Mechanic.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-21T10:00:15.895Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "GarageMain.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\GarageMain.cshtml.cs",
+              "RelativeDocumentMoniker": "PickDropVan\\Pages\\GarageMain.cshtml.cs",
+              "ToolTip": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\GarageMain.cshtml.cs",
+              "RelativeToolTip": "PickDropVan\\Pages\\GarageMain.cshtml.cs",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAwwCQBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-21T09:33:52.613Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "site.js",
+              "DocumentMoniker": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\wwwroot\\js\\site.js",
+              "RelativeDocumentMoniker": "PickDropVan\\wwwroot\\js\\site.js",
+              "ToolTip": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\wwwroot\\js\\site.js",
+              "RelativeToolTip": "PickDropVan\\wwwroot\\js\\site.js",
+              "ViewState": "AgIAAMAAAAAAAAAAAAAuwAsAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-03-25T10:35:41.079Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CustomerSignUp.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\CustomerSignUp.cshtml.cs",
+              "RelativeDocumentMoniker": "PickDropVan\\Pages\\CustomerSignUp.cshtml.cs",
+              "ToolTip": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\CustomerSignUp.cshtml.cs",
+              "RelativeToolTip": "PickDropVan\\Pages\\CustomerSignUp.cshtml.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAiwEQAAABLAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-21T10:23:19.33Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "PickDropVan.csproj",
+              "DocumentMoniker": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\PickDropVan.csproj",
+              "RelativeDocumentMoniker": "PickDropVan\\PickDropVan.csproj",
+              "ToolTip": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\PickDropVan.csproj",
+              "RelativeToolTip": "PickDropVan\\PickDropVan.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-03-21T08:38:48.762Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "CustomerSignUp.cshtml",
+              "DocumentMoniker": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\CustomerSignUp.cshtml",
+              "RelativeDocumentMoniker": "PickDropVan\\Pages\\CustomerSignUp.cshtml",
+              "ToolTip": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\CustomerSignUp.cshtml",
+              "RelativeToolTip": "PickDropVan\\Pages\\CustomerSignUp.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAwCYAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-03-21T08:37:36.62Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "CustomerSignup.cshtml.css",
+              "DocumentMoniker": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\CustomerSignup.cshtml.css",
+              "RelativeDocumentMoniker": "PickDropVan\\Pages\\CustomerSignup.cshtml.css",
+              "ToolTip": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\CustomerSignup.cshtml.css",
+              "RelativeToolTip": "PickDropVan\\Pages\\CustomerSignup.cshtml.css",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-03-21T09:10:11.733Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "MechanicMain.cshtml",
+              "DocumentMoniker": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\MechanicMain.cshtml",
+              "RelativeDocumentMoniker": "PickDropVan\\Pages\\MechanicMain.cshtml",
+              "ToolTip": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\MechanicMain.cshtml",
+              "RelativeToolTip": "PickDropVan\\Pages\\MechanicMain.cshtml",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAQwAkAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-02T15:32:47.045Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "MechanicMain.cshtml.css",
+              "DocumentMoniker": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\MechanicMain.cshtml.css",
+              "RelativeDocumentMoniker": "PickDropVan\\Pages\\MechanicMain.cshtml.css",
+              "ToolTip": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\MechanicMain.cshtml.css",
+              "RelativeToolTip": "PickDropVan\\Pages\\MechanicMain.cshtml.css",
+              "ViewState": "AgIAAOUAAAAAAAAAAAAgwPYAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-02-02T15:32:35.972Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Index.cshtml.css",
+              "DocumentMoniker": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\Index.cshtml.css",
+              "RelativeDocumentMoniker": "PickDropVan\\Pages\\Index.cshtml.css",
+              "ToolTip": "C:\\Users\\shukl\\OneDrive\\Desktop\\C# Project\\PickDropVan\\PickDropVan\\Pages\\Index.cshtml.css",
+              "RelativeToolTip": "PickDropVan\\Pages\\Index.cshtml.css",
+              "ViewState": "AgIAACoAAAAAAAAAAAAwwDoAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-02-02T15:30:18.301Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

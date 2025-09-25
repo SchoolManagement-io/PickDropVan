@@ -1,0 +1,247 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "PickDropVan - Vehicle Services";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/index-styles.css" />
+</head>
+
+<body class="index-page">
+    <!-- Splash Screen -->
+    <div class="splash-container">
+        <img src="~/images/logo/pickdropvan-logo.svg" alt="PickDropVan Logo" class="splash-logo">
+        <div class="loading-bar"></div>
+    </div>
+
+    <!-- Admin Link -->
+    <div class="admin-link">
+        <a href="/AdminLogin" class="btn btn-admin">
+            <i class="fas fa-lock me-1"></i> Admin
+        </a>
+    </div>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-5 mb-lg-0">
+                        <h1 class="hero-title" data-aos="fade-up">
+                            Your <span class="text-gradient">One-Stop</span> Solution for Vehicle Services
+                        </h1>
+                        <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="100">
+                            Connect with mechanics and garages for all your vehicle needs
+                        </p>
+                        <div class="hero-features" data-aos="fade-up" data-aos-delay="200">
+                            <div class="feature"><i class="fas fa-check-circle"></i> Fast & Reliable Service</div>
+                            <div class="feature"><i class="fas fa-check-circle"></i> Expert Mechanics</div>
+                            <div class="feature"><i class="fas fa-check-circle"></i> Transparent Pricing</div>
+                        </div>
+                        <div class="button-container mt-5" data-aos="fade-up" data-aos-delay="300">
+                            <button type="button" id="getStartedBtn" class="cta-button">
+                                Get Started <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-lg-6" data-aos="fade-left" data-aos-delay="400">
+                        <div class="hero-image-container">
+                            <img src="~/images/logo/pickdropvan-logo.svg" alt="PickDropVan Logo" class="hero-image floating">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="wave-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+                    <path fill="#ffffff" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,176C384,192,480,192,576,176C672,160,768,128,864,128C960,128,1056,160,1152,165.3C1248,171,1344,149,1392,138.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works-section">
+            <div class="container">
+                <h2 class="section-title text-center mb-5" data-aos="fade-up">How It Works</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-4 mb-md-0" data-aos="fade-up">
+                        <div class="process-card">
+                            <div class="process-icon">
+                                <i class="fas fa-user-plus"></i>
+                                <div class="process-number">1</div>
+                            </div>
+                            <h3>Sign Up</h3>
+                            <p>Create an account as a customer, mechanic, or garage owner to get started with our platform.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4 mb-md-0" data-aos="fade-up" data-aos-delay="100">
+                        <div class="process-card">
+                            <div class="process-icon">
+                                <i class="fas fa-car"></i>
+                                <div class="process-number">2</div>
+                            </div>
+                            <h3>Request Service</h3>
+                            <p>Submit your vehicle service request with details about the problem and your location.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="process-card">
+                            <div class="process-icon">
+                                <i class="fas fa-tools"></i>
+                                <div class="process-number">3</div>
+                            </div>
+                            <h3>Get Service</h3>
+                            <p>Connect with mechanics or garages, receive quotes, and get your vehicle serviced.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Role Selection Section -->
+        <section id="roles" class="roles-section">
+            <div class="container">
+                <h2 class="section-title text-center mb-5" data-aos="fade-up">Choose Your Role</h2>
+                <div class="row justify-content-center">
+                    <div class="col-lg-4 col-md-6 mb-4 mb-lg-0" data-aos="fade-up">
+                        <div class="role-card">
+                            <div class="card-body d-flex flex-column">
+                                <div class="role-icon-wrapper">
+                                    <i class="fas fa-user role-icon"></i>
+                                </div>
+                                <h3 class="role-title text-center">Customer</h3>
+                                <p class="role-description text-center">
+                                    Looking for vehicle services? Sign up as a customer to connect with mechanics and garages.
+                                </p>
+                                <div class="role-actions mt-auto">
+                                    <a href="/CustomerLogin" class="btn-role">Login</a>
+                                    <a href="/CustomerSignUp" class="btn-role-outline">Sign Up</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4 mb-lg-0" data-aos="fade-up" data-aos-delay="100">
+                        <div class="role-card">
+                            <div class="card-body d-flex flex-column">
+                                <div class="role-icon-wrapper">
+                                    <i class="fas fa-wrench role-icon"></i>
+                                </div>
+                                <h3 class="role-title text-center">Mechanic</h3>
+                                <p class="role-description text-center">
+                                    Are you a skilled mechanic? Join our platform to connect with customers needing your expertise.
+                                </p>
+                                <div class="role-actions mt-auto">
+                                    <a href="/MechanicLogin" class="btn-role">Login</a>
+                                    <a href="/MechanicSignUp" class="btn-role-outline">Sign Up</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4 mb-lg-0" data-aos="fade-up" data-aos-delay="200">
+                        <div class="role-card">
+                            <div class="card-body d-flex flex-column">
+                                <div class="role-icon-wrapper">
+                                    <i class="fas fa-warehouse role-icon"></i>
+                                </div>
+                                <h3 class="role-title text-center">Garage</h3>
+                                <p class="role-description text-center">
+                                    Own a garage or service center? Register your business to attract more customers.
+                                </p>
+                                <div class="role-actions mt-auto">
+                                    <a href="/GarageLogin" class="btn-role">Login</a>
+                                    <a href="/GarageSignUp" class="btn-role-outline">Sign Up</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="custom-footer text-center">
+            <div class="container">
+                <p>&copy; @DateTime.Now.Year PickDropVan - All Rights Reserved</p>
+                <p>
+                    <a href="/Privacy">Privacy Policy</a> | 
+                    <a href="/Terms">Terms of Service</a>
+                </p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Initialize AOS
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+
+            // Splash screen animation
+            setTimeout(function() {
+                $('.splash-container').css({
+                    'opacity': '0',
+                    'transform': 'translateY(-20px)'
+                });
+                $('.main-content').css('opacity', '1');
+                
+                setTimeout(function() {
+                    $('.splash-container').css('display', 'none');
+                }, 800);
+            }, 2000);
+            
+            // Direct click handler for Get Started button
+            document.getElementById('getStartedBtn').addEventListener('click', function() {
+                const rolesSection = document.getElementById('roles');
+                if(rolesSection) {
+                    window.scrollTo({
+                        top: rolesSection.offsetTop - 50,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+            
+            // Backup jQuery click handler
+            $('#getStartedBtn').on('click', function() {
+                const rolesSection = $('#roles');
+                if(rolesSection.length) {
+                    $('html, body').animate({
+                        scrollTop: rolesSection.offset().top - 50
+                    }, 800, 'swing');
+                }
+            });
+            
+            // Smooth scrolling for other anchor links
+            $('a[href^="#"]:not(#getStartedBtn)').on('click', function(e) {
+                e.preventDefault();
+                
+                var target = this.hash;
+                var $target = $(target);
+                
+                if($target.length) {
+                    $('html, body').animate({
+                        'scrollTop': $target.offset().top - 50
+                    }, 800, 'swing');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

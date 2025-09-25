@@ -1,0 +1,349 @@
+/* Common Variables */
+:root {
+    --primary-color: #4e73df;
+    --secondary-color: #2e59d9;
+    --success-color: #1cc88a;
+    --danger-color: #e74a3b;
+    --warning-color: #f6c23e;
+    --light-color: #f8f9fc;
+    --dark-color: #5a5c69;
+    --body-color: #f5f8fb;
+    
+    /* Role-specific colors */
+    --customer-primary: #4e73df;
+    --customer-secondary: #2e59d9;
+    --mechanic-primary: #1cc88a;
+    --mechanic-secondary: #15a374;
+    --garage-primary: #f6c23e;
+    --garage-secondary: #e5b43b;
+    --admin-primary: #e74a3b;
+    --admin-secondary: #d93b2d;
+}
+
+/* Base Styles */
+body.login-page {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--body-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 2rem;
+}
+
+.auth-card {
+    max-width: 450px;
+    width: 100%;
+    background-color: white;
+    border-radius: 1rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.auth-header {
+    padding: 2.5rem 2rem 1.5rem;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.auth-header h1 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+}
+
+.auth-header p {
+    opacity: 0.9;
+    font-weight: 300;
+    margin-bottom: 0;
+}
+
+.logo-container {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1rem;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+.logo-icon {
+    font-size: 2.5rem;
+}
+
+.auth-body {
+    padding: 2rem;
+}
+
+.auth-footer {
+    padding: 1rem 2rem 2rem;
+    text-align: center;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(0, 0, 0, 0.1);
+}
+
+.btn {
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.auth-link {
+    color: var(--dark-color);
+    font-size: 0.95rem;
+}
+
+.auth-link a {
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 0.25rem;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+.form-floating label {
+    color: var(--dark-color);
+}
+
+.form-check-label {
+    color: var(--dark-color);
+    font-size: 0.95rem;
+}
+
+.invalid-feedback {
+    font-size: 0.85rem;
+}
+
+.alert-danger {
+    background-color: #fdf2f2;
+    color: var(--danger-color);
+    border-color: #fae1e1;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Animation for the card */
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.scale-in {
+    animation: scaleIn 0.4s ease forwards;
+}
+
+/* Password Field Styles */
+.password-feedback {
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+}
+
+.password-feedback ul {
+    padding-left: 1.5rem;
+    margin-bottom: 0;
+}
+
+.password-feedback li {
+    margin-bottom: 0.25rem;
+}
+
+.password-feedback li.valid {
+    color: var(--success-color);
+}
+
+.password-feedback li.invalid {
+    color: var(--danger-color);
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--dark-color);
+    opacity: 0.7;
+}
+
+.password-toggle:hover {
+    opacity: 1;
+}
+
+.password-container {
+    position: relative;
+}
+
+/* Media queries for responsive design */
+@media (max-width: 768px) {
+    .auth-card {
+        max-width: 100%;
+    }
+    
+    .auth-header {
+        padding: 2rem 1.5rem 1rem;
+    }
+    
+    .auth-body {
+        padding: 1.5rem;
+    }
+    
+    .auth-footer {
+        padding: 0.5rem 1.5rem 1.5rem;
+    }
+}
+
+/* Role-specific styles */
+/* Customer */
+.customer-theme .auth-header {
+    background-color: var(--customer-primary);
+}
+
+.customer-theme .logo-icon {
+    color: var(--customer-primary);
+}
+
+.customer-theme .form-control:focus {
+    border-color: var(--customer-primary);
+    box-shadow: 0 0 0 0.25rem rgba(78, 115, 223, 0.25);
+}
+
+.customer-theme .btn-primary {
+    background-color: var(--customer-primary);
+    border-color: var(--customer-primary);
+}
+
+.customer-theme .btn-primary:hover {
+    background-color: var(--customer-secondary);
+    border-color: var(--customer-secondary);
+}
+
+.customer-theme .auth-link a {
+    color: var(--customer-primary);
+}
+
+.customer-theme .form-check-input:checked {
+    background-color: var(--customer-primary);
+    border-color: var(--customer-primary);
+}
+
+/* Mechanic */
+.mechanic-theme .auth-header {
+    background-color: var(--mechanic-primary);
+}
+
+.mechanic-theme .logo-icon {
+    color: var(--mechanic-primary);
+}
+
+.mechanic-theme .form-control:focus {
+    border-color: var(--mechanic-primary);
+    box-shadow: 0 0 0 0.25rem rgba(28, 200, 138, 0.25);
+}
+
+.mechanic-theme .btn-primary {
+    background-color: var(--mechanic-primary);
+    border-color: var(--mechanic-primary);
+}
+
+.mechanic-theme .btn-primary:hover {
+    background-color: var(--mechanic-secondary);
+    border-color: var(--mechanic-secondary);
+}
+
+.mechanic-theme .auth-link a {
+    color: var(--mechanic-primary);
+}
+
+.mechanic-theme .form-check-input:checked {
+    background-color: var(--mechanic-primary);
+    border-color: var(--mechanic-primary);
+}
+
+/* Garage */
+.garage-theme .auth-header {
+    background-color: var(--garage-primary);
+}
+
+.garage-theme .logo-icon {
+    color: var(--garage-primary);
+}
+
+.garage-theme .form-control:focus {
+    border-color: var(--garage-primary);
+    box-shadow: 0 0 0 0.25rem rgba(246, 194, 62, 0.25);
+}
+
+.garage-theme .btn-primary {
+    background-color: var(--garage-primary);
+    border-color: var(--garage-primary);
+    color: #212529;
+}
+
+.garage-theme .btn-primary:hover {
+    background-color: var(--garage-secondary);
+    border-color: var(--garage-secondary);
+}
+
+.garage-theme .auth-link a {
+    color: var(--garage-primary);
+}
+
+.garage-theme .form-check-input:checked {
+    background-color: var(--garage-primary);
+    border-color: var(--garage-primary);
+}
+
+/* Admin */
+.admin-theme .auth-header {
+    background-color: var(--admin-primary);
+}
+
+.admin-theme .logo-icon {
+    color: var(--admin-primary);
+}
+
+.admin-theme .form-control:focus {
+    border-color: var(--admin-primary);
+    box-shadow: 0 0 0 0.25rem rgba(231, 74, 59, 0.25);
+}
+
+.admin-theme .btn-primary {
+    background-color: var(--admin-primary);
+    border-color: var(--admin-primary);
+}
+
+.admin-theme .btn-primary:hover {
+    background-color: var(--admin-secondary);
+    border-color: var(--admin-secondary);
+}
+
+.admin-theme .auth-link a {
+    color: var(--admin-primary);
+}
+
+.admin-theme .form-check-input:checked {
+    background-color: var(--admin-primary);
+    border-color: var(--admin-primary);
+} 

@@ -1,0 +1,69 @@
+@* Notification Component for PickDropVan *@
+
+<div id="notification-container" class="notification-container"></div>
+
+<script>
+    function showNotification(message, type = 'success', duration = 5000) {
+        const container = document.getElementById('notification-container');
+        
+        // Create toast element
+        const toast = document.createElement('div');
+        toast.className = `notification notification-${type}`;
+        
+        // Set icon based on type
+        let icon = '';
+        switch(type) {
+            case 'success':
+                icon = '<i class="fas fa-check-circle"></i>';
+                break;
+            case 'error':
+                icon = '<i class="fas fa-exclamation-circle"></i>';
+                break;
+            case 'info':
+                icon = '<i class="fas fa-info-circle"></i>';
+                break;
+            case 'warning':
+                icon = '<i class="fas fa-exclamation-triangle"></i>';
+                break;
+            default:
+                icon = '<i class="fas fa-info-circle"></i>';
+        }
+        
+        // Set toast content
+        toast.innerHTML = `
+            <div class="notification-icon">${icon}</div>
+            <div class="notification-content">${message}</div>
+            <div class="notification-close"><i class="fas fa-times"></i></div>
+            <div class="notification-progress"></div>
+        `;
+        
+        // Add toast to container
+        container.appendChild(toast);
+        
+        // Add progress animation
+        const progress = toast.querySelector('.notification-progress');
+        progress.style.animationDuration = `${duration}ms`;
+        
+        // Add event listener to close button
+        toast.querySelector('.notification-close').addEventListener('click', () => {
+            toast.classList.add('closing');
+            setTimeout(() => {
+                toast.remove();
+            }, 300);
+        });
+        
+        // Auto-close after specified duration
+        setTimeout(() => {
+            if (document.body.contains(toast)) {
+                toast.classList.add('closing');
+                setTimeout(() => {
+                    if (document.body.contains(toast)) {
+                        toast.remove();
+                    }
+                }, 300);
+            }
+        }, duration);
+        
+        return toast;
+    }
+</script> 

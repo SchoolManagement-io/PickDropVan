@@ -1,0 +1,205 @@
+﻿@page
+@model PickDropVan.Pages.GarageSignUpModel
+@{
+    ViewData["Title"] = "Garage Sign Up";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PickDropVan</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/login.css" />
+</head>
+<body class="login-page">
+    <div class="auth-card garage-theme scale-in">
+        <div class="auth-header">
+            <div class="logo-container">
+                <i class="fas fa-warehouse logo-icon"></i>
+            </div>
+            <h1>Register Garage</h1>
+            <p>Create your business account</p>
+        </div>
+        <div class="auth-body">
+            <form method="post" id="signupForm">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <div class="form-floating">
+                            <input asp-for="GarageName" type="text" class="form-control" id="nameInput" placeholder="Garage Name" required />
+                            <label for="nameInput">Garage Name</label>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-floating">
+                            <select asp-for="Profile" class="form-select" id="profileSelect" required>
+                                <option value="" selected disabled>Select a profile</option>
+                                <option value="Towing Only">Towing Only</option>
+                                <option value="Repair Only">Repair Only</option>
+                                <option value="Both Towing And Repair">Both Towing And Repair</option>
+                            </select>
+                            <label for="profileSelect">Garage Profile</label>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-floating">
+                            <input asp-for="Email" type="email" class="form-control" id="emailInput" placeholder="Email Address" required />
+                            <label for="emailInput">Email Address</label>
+                            @if (!string.IsNullOrEmpty(Model.EmailErr))
+                            {
+                                <div class="invalid-feedback d-block">@Model.EmailErr</div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-floating password-container">
+                            <input asp-for="Password" type="password" class="form-control" id="passwordInput" placeholder="Password" required />
+                            <label for="passwordInput">Password</label>
+                            <button type="button" class="password-toggle" tabindex="-1">
+                                <i class="far fa-eye" id="togglePassword"></i>
+                            </button>
+                            @if (!string.IsNullOrEmpty(Model.PasswordErr))
+                            {
+                                <div class="invalid-feedback d-block">@Model.PasswordErr</div>
+                            }
+                            <div class="password-feedback d-none" id="passwordFeedback">
+                                <ul>
+                                    <li id="lengthCriteria">At least 8 characters</li>
+                                    <li id="upperCriteria">Contains uppercase letter</li>
+                                    <li id="lowerCriteria">Contains lowercase letter</li>
+                                    <li id="numberCriteria">Contains number</li>
+                                    <li id="specialCriteria">Contains special character</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-floating password-container">
+                            <input asp-for="ConfirmPassword" type="password" class="form-control" id="confirmPasswordInput" placeholder="Confirm Password" required />
+                            <label for="confirmPasswordInput">Confirm Password</label>
+                            <button type="button" class="password-toggle" tabindex="-1">
+                                <i class="far fa-eye" id="toggleConfirmPassword"></i>
+                            </button>
+                            @if (!string.IsNullOrEmpty(Model.ConfirmPasswordErr))
+                            {
+                                <div class="invalid-feedback d-block">@Model.ConfirmPasswordErr</div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                            <label class="form-check-label" for="termsCheck">
+                                I agree to the <a href="#" class="text-primary">Terms of Service</a> and <a href="#" class="text-primary">Privacy Policy</a>
+                            </label>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.LoginErrorMessage) && !Model.LoginErrorMessage.Contains("Confirm Password") && !Model.LoginErrorMessage.Contains("Email"))
+                    {
+                        <div class="col-12">
+                            <div class="alert alert-danger" role="alert">
+                                <i class="fas fa-exclamation-circle me-2"></i>
+                                @Model.LoginErrorMessage
+                            </div>
+                        </div>
+                    }
+
+                    <div class="col-12">
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Register Garage</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="auth-footer">
+            <p class="auth-link">Already have an account? <a href="/GarageLogin">Sign In</a></p>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Password visibility toggle
+            $(".password-toggle").click(function() {
+                const passwordInput = $(this).siblings('input');
+                const toggleIcon = $(this).find('i');
+                
+                if (passwordInput.attr('type') === 'password') {
+                    passwordInput.attr('type', 'text');
+                    toggleIcon.removeClass('fa-eye').addClass('fa-eye-slash');
+                } else {
+                    passwordInput.attr('type', 'password');
+                    toggleIcon.removeClass('fa-eye-slash').addClass('fa-eye');
+                }
+            });
+
+            // Password validation feedback
+            $('#passwordInput').focus(function() {
+                $('#passwordFeedback').removeClass('d-none');
+            }).blur(function() {
+                if (!$(this).val()) {
+                    $('#passwordFeedback').addClass('d-none');
+                }
+            }).keyup(function() {
+                const password = $(this).val();
+                
+                // Length check
+                if (password.length >= 8) {
+                    $('#lengthCriteria').addClass('valid').removeClass('invalid');
+                } else {
+                    $('#lengthCriteria').addClass('invalid').removeClass('valid');
+                }
+                
+                // Uppercase check
+                if (/[A-Z]/.test(password)) {
+                    $('#upperCriteria').addClass('valid').removeClass('invalid');
+                } else {
+                    $('#upperCriteria').addClass('invalid').removeClass('valid');
+                }
+                
+                // Lowercase check
+                if (/[a-z]/.test(password)) {
+                    $('#lowerCriteria').addClass('valid').removeClass('invalid');
+                } else {
+                    $('#lowerCriteria').addClass('invalid').removeClass('valid');
+                }
+                
+                // Number check
+                if (/[0-9]/.test(password)) {
+                    $('#numberCriteria').addClass('valid').removeClass('invalid');
+                } else {
+                    $('#numberCriteria').addClass('invalid').removeClass('valid');
+                }
+                
+                // Special character check
+                if (/[^A-Za-z0-9]/.test(password)) {
+                    $('#specialCriteria').addClass('valid').removeClass('invalid');
+                } else {
+                    $('#specialCriteria').addClass('invalid').removeClass('valid');
+                }
+            });
+
+            // Confirm password validation
+            $('#confirmPasswordInput').keyup(function() {
+                if ($(this).val() === $('#passwordInput').val()) {
+                    $(this).removeClass('is-invalid').addClass('is-valid');
+                } else {
+                    $(this).removeClass('is-valid').addClass('is-invalid');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
